@@ -1,0 +1,96 @@
+Third-Party Notices
+===================
+
+This package may require or work with third-party software.
+The third-party software listed below is not part of AE APNG Exporter unless it is explicitly included in your distribution package.
+
+1. apngasm / APNG Assembler
+---------------------------
+Project:
+
+    apngasm / APNG Assembler
+
+Purpose:
+
+    Used to assemble PNG sequence files into an APNG file.
+
+Required executable:
+
+    Windows:
+    apngasm.exe
+
+    macOS:
+    apngasm
+
+Official sources:
+
+    APNG Assembler on SourceForge:
+    https://sourceforge.net/projects/apngasm/files/
+
+    apngasm on GitHub:
+    https://github.com/apngasm/apngasm
+
+macOS Homebrew install:
+
+    brew install apngasm
+
+License:
+
+    zlib/libpng license
+
+Distribution note:
+
+    If you include apngasm.exe or apngasm in your own distribution package, you are responsible for complying with the apngasm license terms.
+
+    If you do not include apngasm, instruct users to download it separately from the official sources above.
+
+Important:
+
+    This tool requires the command-line executable.
+
+    Windows:
+    apngasm.exe
+
+    macOS:
+    apngasm
+
+    It does not use the GUI-only executable.
+
+
+2. Adobe After Effects
+----------------------
+Product:
+
+    Adobe After Effects
+
+Purpose:
+
+    Host application for this ScriptUI panel.
+
+Notice:
+
+    This tool is not affiliated with, endorsed by, or sponsored by Adobe.
+    Adobe and After Effects are trademarks or registered trademarks of Adobe in the United States and/or other countries.
+
+
+3. 3DVista
+----------
+Product:
+
+    3DVista Virtual Tour
+
+Purpose:
+
+    Intended use case for generated APNG files, especially animated hotspot icons.
+
+Notice:
+
+    This tool is not affiliated with, endorsed by, or sponsored by 3DVista.
+    3DVista is a trademark of its respective owner.
+
+
+4. APNG format
+--------------
+APNG stands for Animated Portable Network Graphics.
+
+This tool creates APNG files by exporting PNG sequences from After Effects and passing them to apngasm.

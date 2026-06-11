@@ -1,0 +1,198 @@
+APNGASM INSTALLATION GUIDE
+For AE APNG Exporter for 3DVista
+
+This tool requires apngasm, the command-line APNG assembler.
+
+Windows uses:
+
+    apngasm.exe
+
+macOS uses:
+
+    apngasm
+
+
+============================================================
+WINDOWS
+============================================================
+
+Recommended method:
+Download the command-line Windows build of APNG Assembler.
+
+Download sources:
+
+    APNG Assembler on SourceForge:
+    https://sourceforge.net/projects/apngasm/files/
+
+    apngasm on GitHub:
+    https://github.com/apngasm/apngasm
+
+Important:
+Use the command-line executable:
+
+    apngasm.exe
+
+Do not select only the GUI executable:
+
+    apngasm_gui.exe
+
+
+Windows setup steps:
+
+1. Download the Windows command-line ZIP package.
+   Example name may look like:
+
+       apngasm-2.91-bin-win64.zip
+
+2. Extract the ZIP file.
+
+3. Put apngasm.exe somewhere easy to find, for example:
+
+       C:\Tools\apngasm\apngasm.exe
+
+4. In AE APNG Exporter, set the apngasm path to:
+
+       C:\Tools\apngasm\apngasm.exe
+
+   You can also use the Browse button in the panel.
+
+
+How to check the apngasm.exe location on Windows:
+
+Method A: If apngasm is added to PATH
+
+Open Command Prompt and run:
+
+    where apngasm
+
+If Windows finds it, it will show a path such as:
+
+    C:\Tools\apngasm\apngasm.exe
+
+
+Method B: If apngasm is not added to PATH
+
+Open Command Prompt and run the full path directly:
+
+    "C:\Tools\apngasm\apngasm.exe"
+
+If usage/help text appears, it is working.
+
+You do not have to add apngasm.exe to PATH.
+The AE APNG Exporter can use the direct file path.
+
+
+============================================================
+MACOS
+============================================================
+
+Recommended method:
+Install apngasm with Homebrew.
+
+Step 1: Install Homebrew if needed
+
+Open Terminal and run the Homebrew installer from the official Homebrew site.
+
+Official Homebrew site:
+
+    https://brew.sh/
+
+After installation, Homebrew may show "Next steps" commands.
+Run the commands shown in Terminal to add Homebrew to your PATH.
+
+Step 2: Install apngasm
+
+In Terminal, run:
+
+    brew install apngasm
+
+Step 3: Check the apngasm location
+
+Run:
+
+    which apngasm
+
+Common result on Apple Silicon Mac:
+
+    /opt/homebrew/bin/apngasm
+
+Common result on Intel Mac:
+
+    /usr/local/bin/apngasm
+
+Step 4: Set the path in AE APNG Exporter
+
+In the AE APNG Exporter panel, set the apngasm path to the result from:
+
+    which apngasm
+
+For example:
+
+    /opt/homebrew/bin/apngasm
+
+You can also try the Auto button in the panel.
+
+
+If "brew: command not found" appears:
+
+Homebrew is installed but not added to PATH, or Homebrew is not installed.
+
+If Homebrew was just installed, check the "Next steps" printed by the installer.
+It usually asks you to run a command similar to:
+
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+Then check again:
+
+    brew --version
+
+
+If "permission denied" appears on macOS:
+
+If you downloaded apngasm manually instead of using Homebrew, the executable may not have permission to run.
+
+Run:
+
+    chmod +x /path/to/apngasm
+
+Homebrew installation usually does not require this.
+
+
+============================================================
+AFTER EFFECTS SETTING REQUIRED ON BOTH OS
+============================================================
+
+Enable this After Effects preference:
+
+    Edit > Preferences > Scripting & Expressions
+    Allow Scripts to Write Files and Access Network
+
+On macOS, this may appear under:
+
+    After Effects > Settings / Preferences > Scripting & Expressions
+
+
+============================================================
+QUICK TEST
+============================================================
+
+After setting apngasm in AE APNG Exporter:
+
+1. Create a small transparent composition.
+   Example:
+
+       256 x 256
+       12 fps
+       1 second
+
+2. Open AE APNG Exporter.
+
+3. Confirm the apngasm path.
+
+4. Click Export APNG.
+
+5. Choose an output folder.
+
+6. Confirm that this file is created:
+
+       <composition_name>_apng.png

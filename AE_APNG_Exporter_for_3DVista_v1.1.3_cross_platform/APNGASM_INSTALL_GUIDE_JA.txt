@@ -1,0 +1,199 @@
+apngasm 導入ガイド
+AE APNG Exporter for 3DVista 用
+
+このツールは、APNG作成に apngasm というコマンドラインツールを使用します。
+
+Windowsでは：
+
+    apngasm.exe
+
+macOSでは：
+
+    apngasm
+
+を使います。
+
+
+============================================================
+Windows
+============================================================
+
+推奨方法：
+APNG Assembler の Windows用コマンドライン版をダウンロードします。
+
+ダウンロード先：
+
+    APNG Assembler on SourceForge:
+    https://sourceforge.net/projects/apngasm/files/
+
+    apngasm on GitHub:
+    https://github.com/apngasm/apngasm
+
+重要：
+必要なのはコマンドライン版です。
+
+    apngasm.exe
+
+GUI版だけでは使えません。
+
+    apngasm_gui.exe
+
+
+Windowsでの導入手順：
+
+1. Windows用のコマンドライン版ZIPをダウンロードします。
+   例：
+
+       apngasm-2.91-bin-win64.zip
+
+2. ZIPを展開します。
+
+3. apngasm.exeを分かりやすい場所に置きます。
+   例：
+
+       C:\Tools\apngasm\apngasm.exe
+
+4. AE APNG Exporterの apngasm 欄に以下のように指定します。
+
+       C:\Tools\apngasm\apngasm.exe
+
+   パネル内の Browse ボタンから選んでも構いません。
+
+
+Windowsで apngasm.exe の場所を確認する方法：
+
+方法A：PATHに登録している場合
+
+コマンドプロンプトで実行：
+
+    where apngasm
+
+見つかる場合は、以下のようなパスが表示されます。
+
+    C:\Tools\apngasm\apngasm.exe
+
+
+方法B：PATHに登録していない場合
+
+コマンドプロンプトでフルパスを直接実行します。
+
+    "C:\Tools\apngasm\apngasm.exe"
+
+ヘルプや使用方法が表示されればOKです。
+
+apngasm.exeをPATHに登録する必要はありません。
+AE APNG Exporter側で直接パスを指定できます。
+
+
+============================================================
+macOS
+============================================================
+
+推奨方法：
+Homebrewでapngasmをインストールします。
+
+手順1：Homebrewを入れる
+
+ターミナルを開き、Homebrew公式サイトのインストールコマンドを実行します。
+
+Homebrew公式サイト：
+
+    https://brew.sh/
+
+インストール後、ターミナルに "Next steps" が表示されることがあります。
+表示されたコマンドをそのまま実行し、HomebrewをPATHに追加してください。
+
+手順2：apngasmを入れる
+
+ターミナルで実行：
+
+    brew install apngasm
+
+手順3：apngasmの場所を確認
+
+ターミナルで実行：
+
+    which apngasm
+
+Apple Silicon Macでは、多くの場合：
+
+    /opt/homebrew/bin/apngasm
+
+Intel Macでは、多くの場合：
+
+    /usr/local/bin/apngasm
+
+手順4：AE APNG Exporterに設定
+
+AE APNG Exporterの apngasm 欄に、which apngasm で表示されたパスを入れます。
+
+例：
+
+    /opt/homebrew/bin/apngasm
+
+パネル内の Auto ボタンで検出できる場合もあります。
+
+
+"brew: command not found" と出る場合：
+
+HomebrewがPATHに追加されていない、またはHomebrewが未インストールです。
+
+Homebrewを入れた直後なら、インストール完了時に表示された "Next steps" を確認してください。
+多くの場合、以下のようなコマンドを実行する必要があります。
+
+    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+その後、確認します。
+
+    brew --version
+
+
+macOSで "permission denied" と出る場合：
+
+Homebrewではなく手動ダウンロードした apngasm を使っている場合、実行権限がない可能性があります。
+
+ターミナルで実行：
+
+    chmod +x /path/to/apngasm
+
+Homebrewで入れた場合は、通常この作業は不要です。
+
+
+============================================================
+After Effects側の必須設定
+============================================================
+
+Windows / macOS共通で、以下をONにしてください。
+
+    Edit > Preferences > Scripting & Expressions
+    Allow Scripts to Write Files and Access Network
+
+macOSでは以下の場所にある場合があります。
+
+    After Effects > Settings / Preferences > Scripting & Expressions
+
+
+============================================================
+簡単なテスト
+============================================================
+
+AE APNG Exporterにapngasmを設定したら、以下でテストします。
+
+1. 小さい透明コンポを作成します。
+   例：
+
+       256 x 256
+       12 fps
+       1秒
+
+2. AE APNG Exporterを開きます。
+
+3. apngasmのパスを確認します。
+
+4. Export APNGを押します。
+
+5. 出力先フォルダを選びます。
+
+6. 以下のファイルができれば成功です。
+
+       <composition_name>_apng.png
